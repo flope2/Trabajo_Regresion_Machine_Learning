@@ -1,0 +1,1289 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Tarea Regresión Lineal - Aprendizaje Máquina I},
+  pdfauthor={Fabián Calvo Castillo - Florencia Pellegrini},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Tarea Regresión Lineal - Aprendizaje Máquina I}
+\author{Fabián Calvo Castillo - Florencia Pellegrini}
+\date{2025-12-08}
+
+\begin{document}
+\maketitle
+
+En la librería MASS puedes encontrar un famoso banco de datos llamado
+Boston que contiene información sobre 506 barrios de Boston,
+Massachusetts, en 1970. La base de datos contiene 14 variables relativas
+a 506 barrios. Para saber qué información está contenida en las
+variables puedes escribir ?Boston (después de haber cargado la librería
+MASS). En esta tarea trabajaremos con el conjunto de datos
+``boston.xlsx'' que encontraréis en el aula virtual (con 199 datos y 11
+variables).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(readxl)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'readxl' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{boston }\OtherTok{\textless{}{-}} \FunctionTok{read\_excel}\NormalTok{(}\StringTok{"boston.xlsx"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Ejercicio 1: Considera la variable respuesta crim relacionándola
+con la variable X con la que tenga mayor relación lineal.}
+
+Para encontrar esta variable X con la que la variable de respuesta crim
+tiene mayor relacion lineal, se calcula la matriz de correlación de
+boston:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cor}\NormalTok{(boston)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                crim      indus        chas        nox          rm        age
+## crim     1.00000000  0.5790421 -0.05326154  0.5206876 -0.32382198  0.4485340
+## indus    0.57904206  1.0000000  0.17591456  0.8017098 -0.51375373  0.6159922
+## chas    -0.05326154  0.1759146  1.00000000  0.1442793 -0.02507026  0.1830960
+## nox      0.52068758  0.8017098  0.14427931  1.0000000 -0.37791383  0.7319308
+## rm      -0.32382198 -0.5137537 -0.02507026 -0.3779138  1.00000000 -0.2643379
+## age      0.44853404  0.6159922  0.18309602  0.7319308 -0.26433788  1.0000000
+## dis     -0.46333025 -0.6133656 -0.15489213 -0.7834864  0.22219298 -0.7791820
+## ptratio  0.42614227  0.2789091  0.06543169  0.1003161 -0.28348018  0.1319649
+## black   -0.07510281 -0.3902398 -0.09811868 -0.4026185  0.20048627 -0.2085673
+## lstat    0.63910684  0.6277193  0.10009220  0.5838596 -0.67521702  0.5537067
+## medv    -0.52310135 -0.6225612 -0.06754265 -0.4489471  0.79554428 -0.3625029
+##                dis     ptratio       black      lstat        medv
+## crim    -0.4633303  0.42614227 -0.07510281  0.6391068 -0.52310135
+## indus   -0.6133656  0.27890907 -0.39023979  0.6277193 -0.62256125
+## chas    -0.1548921  0.06543169 -0.09811868  0.1000922 -0.06754265
+## nox     -0.7834864  0.10031612 -0.40261847  0.5838596 -0.44894705
+## rm       0.2221930 -0.28348018  0.20048627 -0.6752170  0.79554428
+## age     -0.7791820  0.13196491 -0.20856730  0.5537067 -0.36250286
+## dis      1.0000000 -0.12389166  0.21591479 -0.4638856  0.23150687
+## ptratio -0.1238917  1.00000000  0.21517003  0.2967694 -0.41802080
+## black    0.2159148  0.21517003  1.00000000 -0.1505556  0.18176714
+## lstat   -0.4638856  0.29676938 -0.15055559  1.0000000 -0.73710664
+## medv     0.2315069 -0.41802080  0.18176714 -0.7371066  1.00000000
+\end{verbatim}
+
+De esta matriz, se extraen las correlaciones únicamente con la variable
+de respuesta crim, resultando lo siguiente:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cor}\NormalTok{(boston)[, }\StringTok{"crim"}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        crim       indus        chas         nox          rm         age 
+##  1.00000000  0.57904206 -0.05326154  0.52068758 -0.32382198  0.44853404 
+##         dis     ptratio       black       lstat        medv 
+## -0.46333025  0.42614227 -0.07510281  0.63910684 -0.52310135
+\end{verbatim}
+
+Viendo estos resultados, se encuentra la variable X, que es lstat ya que
+presenta el mayor coeficiente de correlación con respecto a crim
+(específicamente de 0.63910684). Importante destacar que es el que tiene
+mayor relación tanto positiva como negativamente.
+
+\textbf{1. Evalúa el efecto de X sobre crim, gráficamente y
+numéricamente. Es decir, indica como es la relación (fuerza y tipo).}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(}\AttributeTok{x=}\NormalTok{boston}\SpecialCharTok{$}\NormalTok{lstat, }\AttributeTok{y=}\NormalTok{boston}\SpecialCharTok{$}\NormalTok{crim, }\AttributeTok{main=}\StringTok{"Relación entre crim y lstat"}\NormalTok{,}\AttributeTok{xlab=}\StringTok{"lstat"}\NormalTok{,}\AttributeTok{ylab=}\StringTok{"crim"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(crim }\SpecialCharTok{\textasciitilde{}}\NormalTok{ lstat,}\AttributeTok{data =}\NormalTok{ boston), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-4-1.pdf}}
+
+Al analizar gráficamente el efecto de lstat en crim, se observa una nube
+de puntos con tendencia ascendente, lo que confirma visualmente una
+relación positiva. La recta de regresión, capta esta tendencia general,
+sin embargo se observa que la dispersión de los puntos no es constante,
+para valores bajos de lstat, crim se concentra en valores cercanos a 0,
+y a medida que lstat aumenta, la variabilidad de crim también aumenta.
+Esta primer muestra puede hacer intuir que la relación entre estas
+variables no es necesariamente lineal.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cor.test}\NormalTok{(boston}\SpecialCharTok{$}\NormalTok{lstat, boston}\SpecialCharTok{$}\NormalTok{crim)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Pearson's product-moment correlation
+## 
+## data:  boston$lstat and boston$crim
+## t = 11.663, df = 197, p-value < 2.2e-16
+## alternative hypothesis: true correlation is not equal to 0
+## 95 percent confidence interval:
+##  0.5488017 0.7146676
+## sample estimates:
+##       cor 
+## 0.6391068
+\end{verbatim}
+
+En cuanto al análisis numérico de lstat sobre crim se obtiene que, como
+se vio antes, el coeficiente de correlación de Pearson es de 0.639, lo
+que indica una relación positiva. Que significa que al aumentar lstat,
+tiende a aumentar también crim. La ``fuerza'' de esta correlación se
+puede considerar como fuerte, al estar por encima de 0.6. Es importante
+destacar que el p-value resultante de esta prueba es sumamente bajo,
+específicamente de 2.2e-16, que es muy inferior a 0.05 lo que confirma
+que la relación es estadísticamente significativa y no es fruto del
+azar.
+
+\textbf{2. Obtén la recta de mínimos cuadrados. Interpreta los
+resultados obtenidos (coeficientes, significatividad, R2, contraste del
+modelo, etc\ldots).}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm\_crim\_lstat}\OtherTok{\textless{}{-}}\FunctionTok{lm}\NormalTok{(crim }\SpecialCharTok{\textasciitilde{}}\NormalTok{ lstat,}\AttributeTok{data =}\NormalTok{ boston)}
+\FunctionTok{summary}\NormalTok{(lm\_crim\_lstat)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = crim ~ lstat, data = boston)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -9.7449 -1.4171 -0.1196  1.0338 16.4752 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -2.62305    0.45836  -5.723 3.86e-08 ***
+## lstat        0.42834    0.03673  11.663  < 2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 3.401 on 197 degrees of freedom
+## Multiple R-squared:  0.4085, Adjusted R-squared:  0.4055 
+## F-statistic:   136 on 1 and 197 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+Con base en los resultados obtenidos, se puede definir que la recta de
+mínimos cuadrados es igual a: crim = -2.62305 + 0.42834 * lstat Esto
+significa que por cada punto porcentual adicional en lstat, la tasa de
+criminalidad aumenta en promedio 0.42834 unidades.
+
+Como se dijo antes, la variable lstat es relevante y se puede apreciar
+al analizar su Pr(\textgreater\textbar t\textbar) que es igual a 2e-16 y
+que es menor a 0.05. Esto permite rechazar la hipótesis nula y afirmar
+que la variable lstat es estadísticamente significativa para explicar
+crim.
+
+Al analizar el coeficiente de correlación R\^{}2 (que es igual a
+0.4085), se puede interpretar que el modelo es capaz de explicar el
+40.85\% de la variabilidad observada en crim. El restante porcentaje se
+debe a otros factores que no se consideran en este modelo.
+
+\textbf{3. Dibuja el diagrama de dispersión, la recta de regresión y las
+bandas de confianza al 90 \%.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{minx}\OtherTok{\textless{}{-}}\FunctionTok{range}\NormalTok{(boston}\SpecialCharTok{$}\NormalTok{lstat)[}\DecValTok{1}\NormalTok{]; maxx}\OtherTok{\textless{}{-}}\FunctionTok{range}\NormalTok{(boston}\SpecialCharTok{$}\NormalTok{lstat)[}\DecValTok{2}\NormalTok{]}
+\NormalTok{nuevos }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{lstat =} \FunctionTok{seq}\NormalTok{(minx,maxx,}\AttributeTok{length=}\DecValTok{100}\NormalTok{)))}
+\NormalTok{bandas\_est}\OtherTok{\textless{}{-}}\FunctionTok{predict}\NormalTok{(lm\_crim\_lstat, }\AttributeTok{newdata =}\NormalTok{ nuevos, }\AttributeTok{interval =} \StringTok{"confidence"}\NormalTok{,}\AttributeTok{level =} \FloatTok{0.9}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(boston}\SpecialCharTok{$}\NormalTok{lstat, boston}\SpecialCharTok{$}\NormalTok{crim,}\AttributeTok{xlab=}\StringTok{"lstat"}\NormalTok{,}\AttributeTok{ylab=}\StringTok{"crim"}\NormalTok{,}\AttributeTok{main=}\StringTok{"Relación crim vs lstat"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{coef=}\FunctionTok{coef}\NormalTok{(lm\_crim\_lstat), }\AttributeTok{col=}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{)}
+\FunctionTok{lines}\NormalTok{(nuevos}\SpecialCharTok{$}\NormalTok{lstat,bandas\_est[,}\DecValTok{2}\NormalTok{])}
+\FunctionTok{lines}\NormalTok{(nuevos}\SpecialCharTok{$}\NormalTok{lstat,bandas\_est[,}\DecValTok{3}\NormalTok{])}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-8-1.pdf}}
+
+En este gráfico de dispersión, a diferencia del que se realizó en el
+punto 1. añade las bandas de confianza al 90\% alrededor de la recta de
+regresión. Estas bandas representan la incertidumbre en la estimación de
+la media de la variable crim. Es decir, estamos un 90\% seguros de que
+la verdadera recta de regresión poblacional se encuentra dentro de ese
+canal formado por las líneas negras.
+
+Es importante destacar que estas bandas no intentan contener a los
+puntos del gráfico (esas serían las bandas de predicción), sino contener
+a la línea roja. Por eso, la gran mayoría de los datos reales quedan
+fuera de las bandas.
+
+\textbf{4. Realiza un diagnóstico de los residuos. Si falla algunas de
+las condiciones, busca una (o varias) posible solución.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(lm\_crim\_lstat)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-9-1.pdf}}
+
+En el gráfico de Residuals vs Fitted se observa que la linea roja no es
+horizontal, que es lo que se espera, sino que presenta una curvatura en
+la que primero baja y luego sube. Esto indica que la relación entre crim
+y lstat no es lineal (que se podía intuir viendo los gráficos de
+dispersión anteriores) y significa que el modelo está intentando ajustar
+una linea recta a una curva, lo que hace que los residuos sigan un
+patrón sistemático en lugar de ser aleatorios.
+
+En el gráfico de Q-Q Residuals, los puntos deberían seguir la línea
+discontinua, sin embargo se observa que en un momento se disparan hacia
+arriba, alejándose de la línea teórica. Esto indica que los residuos no
+siguen una distribución normal.
+
+Con el gráfico de Scale-Location, se muestra como la línea roja tiene
+una pendiente ascendente clara. Esto indica que existe
+heterocedasticidad, ya que la varianza del error no es constante.
+
+Con estos gráficos se puede concluir que el modelo: No es lineal (como
+se observa en Residuals vs Fitted), tiene Heterocedasticidad (como se
+observa en Scale-Location) y los residuos no son normales (como se
+muestra en el Q-Q plot)
+
+Para intentar solucionar esto, se realiza un test de Box-Cox para
+identificar que transformación hacerle a la variable.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(MASS)}
+\FunctionTok{boxcox}\NormalTok{(lm\_crim\_lstat)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-10-1.pdf}}
+
+La curva que representa la log-verosimilitud alcanza su punto máximo en
+un valor de lambda muy cercano a 0. Como el 0 es un valor
+estadísticamente aceptable para lambda, aplicamos la transformación
+asociada a lambda = 0, que es el logaritmo natural.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm\_crim\_lstat\_log}\OtherTok{\textless{}{-}}\FunctionTok{lm}\NormalTok{(}\FunctionTok{log}\NormalTok{(crim) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ lstat,}\AttributeTok{data =}\NormalTok{ boston)}
+\FunctionTok{summary}\NormalTok{(lm\_crim\_lstat\_log)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(crim) ~ lstat, data = boston)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -3.4897 -1.1734 -0.1405  1.1228  3.6012 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -3.02416    0.19284  -15.68   <2e-16 ***
+## lstat        0.17849    0.01545   11.55   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 1.431 on 197 degrees of freedom
+## Multiple R-squared:  0.4038, Adjusted R-squared:  0.4008 
+## F-statistic: 133.4 on 1 and 197 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+Con esta transformación el modelo ahora es: log(crim) = -3.02416 +
+0.17849 * lstat y este modelo es capaz de explicar el 40.38\% de la
+variabilidad observada en crim.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(lm\_crim\_lstat\_log)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-12-1.pdf}}
+
+Como se ve en el gráfico de Residuals vs Fitted, ahora la línea roja si
+es horizontal y se mantiene alrededor del 0, por lo que se solventó el
+problema de la linealidad.
+
+En el nuevo gráfico de Q-Q Residuals, los puntos se ajustan a la línea
+diagonal punteada, lo que indican que los residuos siguen una
+distribución normal.
+
+En el gráfico de Scale-Location la línea roja ahora es mucho más plana,
+lo que indica que la varianza se ha estabilizado.
+
+Con estos resultados se puede concluir que la transformación realizada
+es válida, y preferible al modelo lineal inicial para analizar el
+comportamiento de crim en relación a lstat.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Ejercicio 2: Considera la variable respuesta crim relacionándola
+con el predictor medv. }
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm\_crim\_medv }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(crim }\SpecialCharTok{\textasciitilde{}}\NormalTok{ medv, }\AttributeTok{data=}\NormalTok{boston)}
+\FunctionTok{summary}\NormalTok{(lm\_crim\_medv)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = crim ~ medv, data = boston)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.1341 -2.4009 -1.0186  0.7805 18.5528 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   8.5183     0.8108  10.506  < 2e-16 ***
+## medv         -0.2550     0.0296  -8.615 2.26e-15 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 3.769 on 197 degrees of freedom
+## Multiple R-squared:  0.2736, Adjusted R-squared:  0.2699 
+## F-statistic: 74.21 on 1 and 197 DF,  p-value: 2.258e-15
+\end{verbatim}
+
+Al relacionar la criminalidad (crim) con el valor medio de las casas en
+diversos barrios (medv), obtenemos estos resultados, los cuales
+interpretamos de la siguiente manera:
+
+\begin{itemize}
+\item
+  Al obtener un p-value de 2.258e-15, rechazamos la hipostesis nula (al
+  ser un p-value significativamente menor a 0.05) y confirmamos que medv
+  es un predictor significativo de crim, es decir, barrios con casas más
+  caras predicen el comportamiento de criminalidad.
+\item
+  Dado que obtenemos un R2 de 0.2736, sabemos que alrededor de un 27\%
+  de la variabilidad de crim se explica por medv. Por lo tanto, a pesar
+  de haber una relación clara, queda mucha variabilidad sin explicar de
+  la variable respuesta crim. Esto tiene lógica, dado que la
+  criminalidad no se explica unicamente por el valor de las casas de un
+  barrio.
+\item
+  El modelo tiene una pendiente negativa de 0.2550. Esto implica que por
+  cada unidad que aumenta medv, el valor esperado de crim disminuye en
+  0.2550 en promedio. Por tanto, podriamos decir que a medida que
+  aumenta el valor de las casas en los barrios (barrios más caros), la
+  criminalidad tiende a disminuir.
+\end{itemize}
+
+\textbf{1. Evalúa el efecto de medv sobre crim.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(}\AttributeTok{x=}\NormalTok{boston}\SpecialCharTok{$}\NormalTok{medv, }\AttributeTok{y=}\NormalTok{boston}\SpecialCharTok{$}\NormalTok{crim, }\AttributeTok{main=}\StringTok{"Relación entre medv y crim"}\NormalTok{,}\AttributeTok{xlab=}\StringTok{"medv"}\NormalTok{,}\AttributeTok{ylab=}\StringTok{"crim"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(crim }\SpecialCharTok{\textasciitilde{}}\NormalTok{ medv,}\AttributeTok{data =}\NormalTok{ boston), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-14-1.pdf}}
+Al graficar la variable predictora medv con la variable respuesta crim,
+obtenemos una nube de puntos en la cual se observa una relación negativa
+entre medv y crim: los barrios con mayor valor medio de la vivienda
+tienden a presentar menos crimen. La recta de regresión (en rojo)
+refleja este efecto decreciente, aunque la dispersión de los puntos no
+es constante. Para valores altos de medv, los valores de crim se
+concentran cerca de 0, mientras que para valores bajos de medv aparece
+una variabilidad mucho mayor, con algunos barrios que presentan niveles
+de crimen muy elevados. Esto sugiere que la relación entre crim y medv
+podría no ser lineal.
+
+\textbf{2. Obtén la recta de mínimos cuadrados. Interpreta los
+resultados obtenidos (coeficientes, significatividad, R2, contraste del
+modelo, etc\ldots).}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm\_crim\_medv}\OtherTok{\textless{}{-}}\FunctionTok{lm}\NormalTok{(crim }\SpecialCharTok{\textasciitilde{}}\NormalTok{ medv,}\AttributeTok{data =}\NormalTok{ boston)}
+\FunctionTok{summary}\NormalTok{(lm\_crim\_medv)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = crim ~ medv, data = boston)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.1341 -2.4009 -1.0186  0.7805 18.5528 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   8.5183     0.8108  10.506  < 2e-16 ***
+## medv         -0.2550     0.0296  -8.615 2.26e-15 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 3.769 on 197 degrees of freedom
+## Multiple R-squared:  0.2736, Adjusted R-squared:  0.2699 
+## F-statistic: 74.21 on 1 and 197 DF,  p-value: 2.258e-15
+\end{verbatim}
+
+Mediante el ajuste del modelo lineal simple crim∼medv se obtiene la
+siguiente recta de mínimos cuadrados:
+
+crim = -0.2550.medv + 8.5183
+
+El coeficiente asociado a medv es negativo (−0.2550), lo que indica que,
+por cada aumento de una unidad en medv, el valor esperado de crim
+disminuye en aproximadamente 0.2550 unidades. La ordenada al origen
+(8.5183) representa el valor esperado de crim cuando medv=0, aunque esto
+no tiene una interpretación práctica de los datos.
+
+En cuanto a la significatividad, se rechaza claramente la hipotesis
+nula, ya que el p-valor asociado a medv es extremadamente pequeño
+(p=2.26⋅10−15). Esto confirma que existe evidencia estadística de una
+relación lineal entre medv y crim.
+
+Respecto a la bondad de ajuste, el modelo presenta un R2=0.2736 (y R2
+ajustado =0.2699), lo que implica que aproximadamente un 27\% de la
+variabilidad observada en crim puede explicarse únicamente a partir de
+medv. Por tanto, aunque la relación es significativa, queda una
+proporción importante de variabilidad sin explicar, lo que sugiere que
+intervienen otros factores.
+
+Finalmente, el contraste del modelo (estadístico F=74.21, p-valor
+=2.258⋅10−15) indica que el modelo con medv mejora significativamente
+frente al modelo nulo (sin predictor).
+
+\textbf{3. Dibuja el diagrama de dispersión, la recta de regresión y las
+bandas de predicción al 90 \%.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{minx}\OtherTok{\textless{}{-}}\FunctionTok{range}\NormalTok{(boston}\SpecialCharTok{$}\NormalTok{medv)[}\DecValTok{1}\NormalTok{]; maxx}\OtherTok{\textless{}{-}}\FunctionTok{range}\NormalTok{(boston}\SpecialCharTok{$}\NormalTok{medv)[}\DecValTok{2}\NormalTok{]}
+\NormalTok{nuevos }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{medv =} \FunctionTok{seq}\NormalTok{(minx,maxx,}\AttributeTok{length=}\DecValTok{100}\NormalTok{)))}
+\NormalTok{bandas\_est}\OtherTok{\textless{}{-}}\FunctionTok{predict}\NormalTok{(lm\_crim\_medv, }\AttributeTok{newdata =}\NormalTok{ nuevos, }\AttributeTok{interval =} \StringTok{"prediction"}\NormalTok{,}\AttributeTok{level =} \FloatTok{0.9}\NormalTok{)}
+
+\FunctionTok{plot}\NormalTok{(boston}\SpecialCharTok{$}\NormalTok{medv, boston}\SpecialCharTok{$}\NormalTok{crim,}\AttributeTok{xlab=}\StringTok{"medv"}\NormalTok{,}\AttributeTok{ylab=}\StringTok{"crim"}\NormalTok{,}\AttributeTok{main=}\StringTok{"Relación crim vs medv"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{coef=}\FunctionTok{coef}\NormalTok{(lm\_crim\_medv), }\AttributeTok{col=}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{)}
+\FunctionTok{lines}\NormalTok{(nuevos}\SpecialCharTok{$}\NormalTok{medv,bandas\_est[,}\DecValTok{2}\NormalTok{])}
+\FunctionTok{lines}\NormalTok{(nuevos}\SpecialCharTok{$}\NormalTok{medv,bandas\_est[,}\DecValTok{3}\NormalTok{])}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-16-1.pdf}}
+En el diagrama se observa que la nube de puntos presenta una dispersión
+no constante: para valores bajos de medv aparece una variabilidad mucho
+mayor en crim, con varios valores muy altos, mientras que para valores
+altos de medv la mayoría de observaciones se concentran cerca de 0. Esto
+sugiere que hay heterocedasticidad.
+
+Respecto a las bandas al 90\%, se observa que el modelo ofrece una
+predicción decreciente, pero la amplitud de las bandas (especialmente en
+la zona de menor medv) refleja que hay cierta incertidumbre en las
+predicciones, lo que concuerda con el ajuste moderado del modelo.
+
+\textbf{4. Realiza un análisis de los residuos.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{residuos }\OtherTok{\textless{}{-}} \FunctionTok{residuals}\NormalTok{(lm\_crim\_medv)}
+\NormalTok{predichos }\OtherTok{\textless{}{-}} \FunctionTok{fitted.values}\NormalTok{(lm\_crim\_medv)}
+\FunctionTok{plot}\NormalTok{(predichos, residuos, }\AttributeTok{col=}\StringTok{\textquotesingle{}BLUE\textquotesingle{}}\NormalTok{,  }\AttributeTok{xlab=}\StringTok{"Valores predichos"}\NormalTok{, }\AttributeTok{ylab=}\StringTok{"Residuos"}\NormalTok{,}
+     \AttributeTok{main=}\StringTok{"Residuos vs predichos"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h=}\DecValTok{0}\NormalTok{,}\AttributeTok{lty=}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-17-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{qqnorm}\NormalTok{(residuos, }\AttributeTok{pch=}\DecValTok{19}\NormalTok{, }\AttributeTok{cex=}\FloatTok{0.5}\NormalTok{, }\AttributeTok{main=}\StringTok{"QQ plot residuos"}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(residuos, }\AttributeTok{col=}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-17-2.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(predichos, }\FunctionTok{sqrt}\NormalTok{(}\FunctionTok{abs}\NormalTok{(residuos)),}
+     \AttributeTok{xlab=}\StringTok{"Valores predichos"}\NormalTok{, }\AttributeTok{ylab=}\StringTok{"sqrt(|residuos|)"}\NormalTok{,}
+     \AttributeTok{main=}\StringTok{"Scale{-}Location"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-17-3.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(lm\_crim\_medv, }\AttributeTok{which=}\DecValTok{4}\NormalTok{)  }\CommentTok{\# Cook\textquotesingle{}s distance}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-17-4.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(lm\_crim\_medv, }\AttributeTok{which=}\DecValTok{5}\NormalTok{)  }\CommentTok{\# Residuals vs leverage}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-17-5.pdf}}
+En la primera gráfica de residuos frente a valores predichos se observa
+que la dispersión de los residuos aumenta a medida que crecen los
+valores predichos, lo que indica que la varianza de los errores no es
+constante. Este comportamiento confirma la presencia de
+heterocedasticidad, violando una de las hipótesis básicas del modelo de
+regresión lineal simple.
+
+En el QQ plot de los residuos se observa que los puntos se desvían de la
+recta teórica especialmente en las colas. Esto indica que la
+distribución de los residuos presenta asimetría y colas pesadas,
+alejándose de la normalidad. Por tanto, la hipótesis de normalidad de
+los errores no se cumple.
+
+En el gráfico Scale-Location se observa que la dispersión (altura de
+∣residuos∣) no es constante a lo largo de los valores predichos. En
+particular, hay una mayor variabilidad para valores predichos altos, lo
+que refuerza la evidencia de heterocedasticidad. Esto implica que el
+modelo ajusta con mayor precisión en unas zonas del rango de medv que en
+otras.
+
+El gráfico de Cook's distance muestra que existen unas pocas
+observaciones con valores claramente más altos que el resto (como las
+etiquetadas 184, 188 y 189). Esto significa que estas observaciones
+pueden estar teniendo un impacto grande en los coeficientes estimados
+del modelo, razón por la cual conviene revisarlas, ya que podrían estar
+condicionando la recta de regresión.
+
+En el gráfico Residuals vs Leverage se observa que algunas observaciones
+(otra vez 184, 188 y 189) presentan residuos estandarizados altos y
+además un leverage elevado, lo que confirma que son potencialmente
+influyentes. Esto es consistente con el resultado de Cook's distance. En
+consecuencia, la estimación del modelo podría estar afectada por estas
+observaciones, y sería razonable comprobar cómo cambian los coeficientes
+si se ajusta el modelo sin ellas.
+
+En conjunto, los diagnósticos indican heterocedasticidad, falta de
+normalidad y la presencia de observaciones influyentes, por lo que el
+modelo lineal simple sobre crim en escala original no cumple
+adecuadamente las hipótesis clásicas y sugiere considerar
+transformaciones o modelos alternativos.
+
+\textbf{5. ¿Te parece adecuado haber realizado regresión lineal o es
+preferible otro tipo de regresión?. Ajusta el modelo que te parezca más
+adecuado.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm\_log }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\FunctionTok{log1p}\NormalTok{(crim) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ medv, }\AttributeTok{data=}\NormalTok{boston)}
+\FunctionTok{summary}\NormalTok{(lm\_log)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log1p(crim) ~ medv, data = boston)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -0.8618 -0.5338 -0.1965  0.3983  1.9652 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  1.909839   0.142404  13.411   <2e-16 ***
+## medv        -0.051172   0.005198  -9.844   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.6619 on 197 degrees of freedom
+## Multiple R-squared:  0.3297, Adjusted R-squared:  0.3263 
+## F-statistic:  96.9 on 1 and 197 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(lm\_log)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-18-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+A raíz del análisis de residuos del modelo lineal simple crim∼medv, se
+observa heterocedasticidad, desviaciones de normalidad y presencia de
+observaciones influyentes, por lo que la regresión lineal en escala
+original no cumple adecuadamente las hipótesis del modelo. Dado que crim
+presenta asimetría y valores extremos, se propone un modelo lineal sobre
+la transformación log(1+crim). El ajuste log(1+crim)∼medv mantiene la
+pendiente negativa (-0.051172) y un efecto significativo de medv (p
+\textless{} 2e-16), así como mejora la explicación de la variabilidad
+(R2≈0.33, frente al R2≈0.27 del modelo previo), por lo que se considera
+un modelo más apropiado para describir la relación.
+
+\textbf{6. ¿Qué tasa de criminalidad se espera para aquellos barrios con
+un precio mediano de la vivienda de 30000 dolares? ¿Y 10000? ¿Y 100000?
+Calcula e interpreta los intervalos de confianza y de predicción.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Tenemos en cuenta que medv esta en miles de dolares, por lo cual 30000 dolares = 30 en medv, y así.}
+\NormalTok{nuevos }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{medv =} \FunctionTok{c}\NormalTok{(}\DecValTok{30}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{100}\NormalTok{))}
+
+\NormalTok{ic }\OtherTok{\textless{}{-}} \FunctionTok{predict}\NormalTok{(lm\_log, }\AttributeTok{newdata =}\NormalTok{ nuevos, }\AttributeTok{interval =} \StringTok{"confidence"}\NormalTok{, }\AttributeTok{level =} \FloatTok{0.95}\NormalTok{)}
+\NormalTok{ip }\OtherTok{\textless{}{-}} \FunctionTok{predict}\NormalTok{(lm\_log, }\AttributeTok{newdata =}\NormalTok{ nuevos, }\AttributeTok{interval =} \StringTok{"prediction"}\NormalTok{, }\AttributeTok{level =} \FloatTok{0.95}\NormalTok{)}
+\NormalTok{ic; ip}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          fit       lwr        upr
+## 1  0.3746779  0.272888  0.4764677
+## 2  1.3981183  1.211004  1.5852330
+## 3 -3.2073639 -3.972996 -2.4417314
+\end{verbatim}
+
+\begin{verbatim}
+##          fit         lwr       upr
+## 1  0.3746779 -0.93468585  1.684042
+## 2  1.3981183  0.07937499  2.716862
+## 3 -3.2073639 -4.72072608 -1.694002
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ic\_crim }\OtherTok{\textless{}{-}} \FunctionTok{expm1}\NormalTok{(ic)   }\CommentTok{\# exp(x) {-} 1}
+\NormalTok{ip\_crim }\OtherTok{\textless{}{-}} \FunctionTok{expm1}\NormalTok{(ip)}
+\NormalTok{ic\_crim}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          fit        lwr        upr
+## 1  0.4545228  0.3137531  0.6103760
+## 2  3.0475766  2.3568521  3.8804285
+## 3 -0.9595369 -0.9811830 -0.9129899
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ip\_crim}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          fit         lwr        upr
+## 1  0.4545228 -0.60729078  4.3872850
+## 2  3.0475766  0.08261022 14.1327564
+## 3 -0.9595369 -0.99109129 -0.8162174
+\end{verbatim}
+
+En los resultados obtenemos 4 bloques: - El primero corresponde al
+intervalo de confianza del 95\% para la media de log(1+crim) - El
+segundo corresponde al intervalo de predicción del 95\% para una
+obserevación individual de log(1+crim). - El tercer y cuarto bloque
+corresponde a estos mismos intervalos, pero transformados a la escala
+original de crim aplicando expm1().
+
+Para medv = 30
+(30.000\(), el modelo predice una tasa de criminalidad de 0.455, con un IC95% [0.314, 0.610] para la media. El IP95% para un barrio individual es mucho más amplio ([-0.607, 4.387].
+Para medv = 10 (10.000\)), la criminalidad esperada aumenta a 3.048, con
+IC95\% {[}2.357, 3.880{]} e IP95\% {[}0.083, 14.133{]}. Para medv = 100
+(100.000\$), las predicciones resultan negativas en la escala original,
+lo cual no es interpretable. Esto se debe a que medv = 100 está muy
+fuera del rango observado en los datos, por lo que se trata de una
+extrapolación y el modelo no es aplicable en ese caso.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Ejercicio 3:}
+
+\textbf{1. Encuentra el número óptimo de variables a incluir en un
+modelo predictivo de crim, según los criterios R2, BIC y CP, utilizando
+la metodología RegSubsets. Indica brevemente en que consiste esta
+metodología.}
+
+La metodología RegSubsets es una procedimiento de selección de modelos,
+cuyo nombre completos es ``Best Subset Selection'' y consiste en probar
+todas las combinaciones de posibles de variables predictoras para cada
+tamaño de modelo. Si el número de predictores p no es muy grande, para
+cada q = 1, \ldots, p; se construyen todos los modelos con q predictores
+y se reserva el modelo de menor SSe. Finalmente, se elige entre los
+modelos reservados el que opmitize algún criterio R\^{}2 ajustado, AIC,
+BIC o CP.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(leaps)}
+\NormalTok{seleccion\_lm}\OtherTok{\textless{}{-}}\FunctionTok{regsubsets}\NormalTok{(crim }\SpecialCharTok{\textasciitilde{}}\NormalTok{.,}\AttributeTok{data=}\NormalTok{boston,}\AttributeTok{nvmax=}\DecValTok{10}\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(seleccion\_lm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Subset selection object
+## Call: regsubsets.formula(crim ~ ., data = boston, nvmax = 10)
+## 10 Variables  (and intercept)
+##         Forced in Forced out
+## indus       FALSE      FALSE
+## chas        FALSE      FALSE
+## nox         FALSE      FALSE
+## rm          FALSE      FALSE
+## age         FALSE      FALSE
+## dis         FALSE      FALSE
+## ptratio     FALSE      FALSE
+## black       FALSE      FALSE
+## lstat       FALSE      FALSE
+## medv        FALSE      FALSE
+## 1 subsets of each size up to 10
+## Selection Algorithm: exhaustive
+##           indus chas nox rm  age dis ptratio black lstat medv
+## 1  ( 1 )  " "   " "  " " " " " " " " " "     " "   "*"   " " 
+## 2  ( 1 )  " "   " "  " " " " " " " " "*"     " "   "*"   " " 
+## 3  ( 1 )  " "   " "  "*" " " " " " " "*"     " "   "*"   " " 
+## 4  ( 1 )  "*"   " "  " " "*" " " " " "*"     " "   "*"   " " 
+## 5  ( 1 )  "*"   "*"  " " "*" " " " " "*"     " "   "*"   " " 
+## 6  ( 1 )  "*"   "*"  " " "*" " " " " "*"     " "   "*"   "*" 
+## 7  ( 1 )  "*"   "*"  " " "*" " " "*" "*"     " "   "*"   "*" 
+## 8  ( 1 )  "*"   "*"  " " "*" "*" "*" "*"     " "   "*"   "*" 
+## 9  ( 1 )  "*"   "*"  "*" "*" "*" "*" "*"     " "   "*"   "*" 
+## 10  ( 1 ) "*"   "*"  "*" "*" "*" "*" "*"     "*"   "*"   "*"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{resumen}\OtherTok{\textless{}{-}}\FunctionTok{summary}\NormalTok{(seleccion\_lm)}
+\NormalTok{resultado}\OtherTok{\textless{}{-}} \FunctionTok{cbind}\NormalTok{(resumen}\SpecialCharTok{$}\NormalTok{rsq,resumen}\SpecialCharTok{$}\NormalTok{adjr2,resumen}\SpecialCharTok{$}\NormalTok{cp,resumen}\SpecialCharTok{$}\NormalTok{bic)}
+\FunctionTok{colnames}\NormalTok{(resultado) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}Rsq\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}RsqAdj\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}Cp\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}BIC\textquotesingle{}}\NormalTok{)}
+\NormalTok{n\_modelos }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(resumen}\SpecialCharTok{$}\NormalTok{adjr2)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{3}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\NormalTok{n\_modelos, resumen}\SpecialCharTok{$}\NormalTok{adjr2, }\AttributeTok{xlab =} \StringTok{"\# Variables"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Coef. Det. Ajustado"}\NormalTok{,}\AttributeTok{type=}\StringTok{"b"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FunctionTok{which.max}\NormalTok{(resumen}\SpecialCharTok{$}\NormalTok{adjr2), }\AttributeTok{col =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\NormalTok{n\_modelos, resumen}\SpecialCharTok{$}\NormalTok{cp, }\AttributeTok{xlab =} \StringTok{"\# Variables"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Cp de Mallows"}\NormalTok{,}\AttributeTok{type=}\StringTok{\textquotesingle{}b\textquotesingle{}}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FunctionTok{which.min}\NormalTok{(resumen}\SpecialCharTok{$}\NormalTok{cp), }\AttributeTok{col =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\NormalTok{n\_modelos, resumen}\SpecialCharTok{$}\NormalTok{bic, }\AttributeTok{xlab =} \StringTok{"\# Variables"}\NormalTok{, }\AttributeTok{main =} \StringTok{"BIC"}\NormalTok{,}\AttributeTok{type =} \StringTok{"b"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FunctionTok{which.min}\NormalTok{(resumen}\SpecialCharTok{$}\NormalTok{bic), }\AttributeTok{col =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-21-1.pdf}}
+
+C\_p de Mallows: Buscamos el valor más bajo. El gráfico muestra que el
+mínimo se alcanza con 8 variables. BIC: También alcanza su mínimo
+claramente en 5 variables. R\^{}2 Ajustado: Crece rápidamente y se
+estabiliza (hace un ``codo'') a partir de las 8 variables.
+
+Los criterios de R\^{}2 Ajustado y Cp sugieren un modelo de 8 variables,
+sin embargo el criterio BIC, que penaliza fuertemente la complejidad del
+modelo para evitar el sobreajuste, alcanza el mínimo con 5 variables. La
+decisión se toma en base a este criterio de BIC para mantener un
+equilibrio entre capacidad explicativa y simplicidad del modelo.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{colnames}\NormalTok{(resumen}\SpecialCharTok{$}\NormalTok{which)[resumen}\SpecialCharTok{$}\NormalTok{which[}\DecValTok{5}\NormalTok{,]}\SpecialCharTok{==}\NormalTok{T]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "(Intercept)" "indus"       "chas"        "rm"          "ptratio"    
+## [6] "lstat"
+\end{verbatim}
+
+\textbf{• ¿Qué variables incluye el modelo obtenido? (Seleccionar el
+criterio que más os guste). Interpreta los coeficientes obtenidos.
+¿Tienen todas sentido? ¿Son significativos?.}
+
+Las cinco variables que se utilizaran para el modelo son: ``indus'',
+``chas'', ``rm'', ``ptratio'', ``lstat''. Como se explicó antes, basado
+en el criterio de BIC.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm\_bic}\OtherTok{\textless{}{-}}\FunctionTok{lm}\NormalTok{(crim}\SpecialCharTok{\textasciitilde{}}\NormalTok{indus}\SpecialCharTok{+}\NormalTok{chas}\SpecialCharTok{+}\NormalTok{rm}\SpecialCharTok{+}\NormalTok{ptratio}\SpecialCharTok{+}\NormalTok{lstat,}\AttributeTok{data=}\NormalTok{boston)}
+
+\FunctionTok{summary}\NormalTok{(lm\_bic)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = crim ~ indus + chas + rm + ptratio + lstat, data = boston)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -8.6170 -1.5394 -0.4504  1.2780 14.5798 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -24.22754    3.23640  -7.486 2.46e-12 ***
+## indus         0.23869    0.04415   5.406 1.89e-07 ***
+## chas         -2.26481    0.59967  -3.777 0.000212 ***
+## rm            1.66549    0.34940   4.767 3.68e-06 ***
+## ptratio       0.54542    0.10325   5.282 3.42e-07 ***
+## lstat         0.38740    0.04732   8.187 3.57e-14 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 2.884 on 193 degrees of freedom
+## Multiple R-squared:  0.5832, Adjusted R-squared:  0.5724 
+## F-statistic: 54.02 on 5 and 193 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+Analizando los coeficientes obtenidos se concluye lo siguiente: - lstat
++0.38740: A mayor porcentaje de población de bajo estatus, mayor
+criminalidad. - indus +0.23869: Un aumento en la proporción de zonas
+industriales incrementa la tasa de criminalidad. - ptratio +0.54542: A
+mayor número de alumnos por profesor (escuelas más saturadas/peor
+financiadas), mayor criminalidad. - chas -2.26481: Si el barrio linda
+con el río, la criminalidad disminuye en promedio 2.26 puntos respecto a
+los que no lindan. - rm +1.66549: Por cada habitación extra promedio, la
+criminalidad sube 1.66 puntos.
+
+Todas las variables seleccionadas (indus, chas, rm, ptratio, lstat)
+presentan un p-valor bajo (marcadas con ***), muy inferior al nivel de
+significancia de 0.05. Esto implica que todas son estadísticamente
+significativas.
+
+\textbf{2. Selecciona el mejor modelo con el método stepwise. Indica
+brevemente en que consiste esta metodología y contesta a las siguientes
+preguntas:}
+
+La metodología stepwise es un proceso iterativo en el que se parte del
+modelo sin predictores o se parte del modelo saturado. En cada paso, el
+algoritmo decide si añadir una variable que mejore el modelo o eliminar
+una que sobre. Analiza el modelo y lo acepta, si es mejor que el actual,
+y continúa buscando. En otro caso, detiene el proceso. El criterio
+utilizado habitualmente es el AIC (Criterio de Información de Akaike).
+El objetivo es encontrar el modelo con el menor AIC posible.
+
+En este caso se partirá de un modelo saturado con todas las variables.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{modelo\_completo}\OtherTok{\textless{}{-}}\FunctionTok{lm}\NormalTok{(crim}\SpecialCharTok{\textasciitilde{}}\NormalTok{.,}\AttributeTok{data=}\NormalTok{boston)}
+
+\NormalTok{modelo\_stepwise}\OtherTok{\textless{}{-}}\FunctionTok{step}\NormalTok{(modelo\_completo,}\AttributeTok{direction=}\StringTok{"both"}\NormalTok{,}\AttributeTok{trace=}\DecValTok{0}\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(modelo\_stepwise)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = crim ~ indus + chas + rm + age + dis + ptratio + 
+##     lstat + medv, data = boston)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -8.4121 -1.4495 -0.4459  1.1125 14.9193 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -19.29915    3.61527  -5.338 2.66e-07 ***
+## indus         0.16455    0.05395   3.050 0.002615 ** 
+## chas         -2.23558    0.59230  -3.774 0.000214 ***
+## rm            2.16730    0.43061   5.033 1.12e-06 ***
+## age          -0.01759    0.01234  -1.425 0.155726    
+## dis          -0.44988    0.17313  -2.598 0.010099 *  
+## ptratio       0.47713    0.10636   4.486 1.25e-05 ***
+## lstat         0.34221    0.05334   6.416 1.09e-09 ***
+## medv         -0.11273    0.04717  -2.390 0.017836 *  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 2.837 on 190 degrees of freedom
+## Multiple R-squared:  0.603,  Adjusted R-squared:  0.5862 
+## F-statistic: 36.07 on 8 and 190 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\textbf{• ¿Qué modelo piensas que es mejor? (Entre este y el/los
+obtenido/s mediante Regsubsets).}
+
+El modelo Stepwise selecciona 8 variables (indus, chas, rm, age, dis,
+ptratio, lstat, medv), en comparación al modelo obtenido con RegSubsets
+que tiene 5 variables (indus, chas, rm, ptratio, lstat). Añadiendo estas
+tres variables para ganar muy poco ajuste suele llevar a un modelo más
+difícil de interpretar y menos robusto. Además en el modelo Stepwise, la
+variable age tiene un p-valor de 0.155726, lo que significa que no es
+estadísticamente significativa. Un buen modelo no debería incluir
+variables que no aportan significancia real. Como se mencionó el R\^{}2
+Ajustado del Stepwise es 0.5862, mientras que el del modelo BIC era
+0.5724. La mejora es muy baja a cambio de complicar mucho el modelo
+añadiendo más variables.
+
+\textbf{• ¿Qué \% de la varianza de crim explica el modelo?}
+
+El modelo obtenido con stepwise es capaz de explciar el 60.3\% de
+variabilidad total observada en crim, como se obtuvo en el valor de
+R\^{}2.
+
+\textbf{• ¿Cuál es el efecto de la variable chas sobre crim?}
+
+El coeficiente estimado para la variable chas es -2.23558. Dado que chas
+es una variable dummy (vale 1 si linda con el río y 0 si no), el modelo
+indica que, manteniendo constantes el resto de variables (como pobreza,
+industria, etc.), los barrios que lindan con el río tienen, en promedio,
+una tasa de criminalidad 2.24 puntos menor que los barrios que no lindan
+con el río. Además, con un p-valor de 0.0002, este efecto protector es
+altamente significativo.
+
+\textbf{3. Con el modelo obtenido con stepwise, realiza el diagnóstico
+de tu modelo, sin emprender ninguna acción, e indica los problemas que
+presenta.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(modelo\_stepwise)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-25-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{1}\NormalTok{))}
+
+\FunctionTok{shapiro.test}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(modelo\_stepwise))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Shapiro-Wilk normality test
+## 
+## data:  residuals(modelo_stepwise)
+## W = 0.8599, p-value = 1.452e-12
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(modelo\_stepwise, }\AttributeTok{which=}\DecValTok{4}\NormalTok{)  }
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-25-2.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(modelo\_stepwise, }\AttributeTok{which=}\DecValTok{5}\NormalTok{)  }
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-25-3.pdf}}
+En el gráfico de residuos frente a valores ajustados se observa una
+forma curvada y un aumento de la dispersión para valores ajustados
+altos. Esto sugiere la presencia de no linealidad y heterocedasticidad,
+indicando que el modelo lineal no captura completamente la relación
+entre las variables predictoras y la respuesta.
+
+El QQ plot de los residuos muestra claras desviaciones respecto a la
+recta teórica, especialmente en la cola superior, donde aparecen
+observaciones con residuos estandarizados elevados (como las
+observaciones 184 y 188). Esto indica que la hipótesis de normalidad de
+los errores no se cumple.
+
+El gráfico Scale--Location confirma la idea de heterocedasticidad, ya
+que los residuos estandarizados aumentan con los valores ajustados.
+
+Por último, en el gráfico de residuos frente a leverage se identifican
+varias observaciones potencialmente influyentes, destacando la
+observación 179, que combina un leverage elevado con residuos
+considerables, así como otras observaciones como 60 y 188. La cercanía
+de estos puntos a las curvas de Cook's distance sugiere que pueden estar
+teniendo un efecto sobre el calculo de los coeficientes del modelo.
+
+En conjunto, el diagnóstico del modelo stepwise pone de manifiesto que,
+a pesar de su mayor capacidad explicativa, el modelo presenta
+incumplimientos de las hipótesis clásicas de regresión lineal
+(normalidad y homocedasticidad), además de la presencia de observaciones
+influyentes.
+
+\textbf{4. Emprende ahora las acciones que te parezcan oportunas e
+indica los problemas que has conseguido solucionar o mejorar un poco.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{modelo\_completo\_log }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\FunctionTok{log1p}\NormalTok{(crim) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ ., }\AttributeTok{data=}\NormalTok{boston)}
+
+\NormalTok{modelo\_stepwise\_log }\OtherTok{\textless{}{-}} \FunctionTok{step}\NormalTok{(modelo\_completo\_log, }\AttributeTok{direction=}\StringTok{"both"}\NormalTok{, }\AttributeTok{trace=}\DecValTok{0}\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(modelo\_stepwise\_log)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log1p(crim) ~ indus + chas + nox + rm + ptratio + 
+##     lstat + medv, data = boston)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -0.84143 -0.23026 -0.03144  0.23426  1.29047 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -4.434012   0.450106  -9.851  < 2e-16 ***
+## indus        0.042705   0.008636   4.945 1.66e-06 ***
+## chas        -0.349080   0.079266  -4.404 1.77e-05 ***
+## nox          2.330337   0.380984   6.117 5.29e-09 ***
+## rm           0.291865   0.056855   5.133 6.97e-07 ***
+## ptratio      0.085891   0.014509   5.920 1.47e-08 ***
+## lstat        0.035820   0.006891   5.198 5.14e-07 ***
+## medv        -0.012560   0.006019  -2.087   0.0382 *  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.3812 on 191 degrees of freedom
+## Multiple R-squared:  0.7845, Adjusted R-squared:  0.7766 
+## F-statistic: 99.33 on 7 and 191 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Diagnóstico}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(modelo\_stepwise\_log)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tarea_Regresión_FCalvo_FPellegrini_files/figure-latex/unnamed-chunk-26-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+A partir del diagnóstico del modelo obtenido mediante stepwise en escala
+original, se observan varios incumplimientos de las hipótesis clásicas
+de la regresión lineal, en particular heterocedasticidad, desviaciones
+de la normalidad de los residuos y la presencia de observaciones
+potencialmente influyentes. Dado que la variable respuesta crim presenta
+una distribución claramente asimétrica y valores extremos, se decidió
+aplicar una transformación logarítmica de la respuesta, ajustando el
+modelo sobre log(1+crim).
+
+Tras reajustar el modelo y hacer un diagnóstico, se observa cierta
+mejora: En el QQ plot, los residuos se alinean mejor con la recta
+teórica, especialmente en la zona central, lo que indica una mejor
+aproximación a la normalidad, aunque aun hay desviaciones en las colas.
+El gráfico Scale--Location muestra una dispersión más homogénea,
+sugiriendo una reducción de la heterocedasticidad, aunque la varianza de
+los residuos aun no es constante. En el gráfico de residuos frente a
+valores ajustados se observa una disminución de la estructura observada
+previamente, aunque sigue existiendo cierta curvatura, lo que indica que
+el modelo aún no explica completamente la relación. Por último, en el
+gráfico de residuos frente a leverage siguen apareciendo algunas
+observaciones potencialmente influyentes, destacando especialmente la
+observación 179, lo que sugiere que estos puntos siguen teniendo un
+efecto en el ajuste.
+
+En conclusión, la transformación logarítmica de la variable respuesta
+permite mejorar el cumplimiento de las hipótesis del modelo lineal,
+especialmente en lo relativo a normalidad y homocedasticidad, aunque no
+elimina por completo estos problemas. Aun así, el modelo ajustado sobre
+log(1+crim) resulta más adecuado que el modelo en escala original.
+
+\textbf{5. Obtén la predicción de la tasa de criminalidad para un barrio
+en la mediana de los predictores en el modelo escogido. Notar que las
+variables categóricas se tratan de diferente manera, no hay mediana.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#hago una función para calcular la moda (para las variables categóricas)}
+\NormalTok{moda }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x)\{}
+\NormalTok{  ux }\OtherTok{\textless{}{-}} \FunctionTok{unique}\NormalTok{(x)}
+\NormalTok{  ux[}\FunctionTok{which.max}\NormalTok{(}\FunctionTok{tabulate}\NormalTok{(}\FunctionTok{match}\NormalTok{(x, ux)))]}
+\NormalTok{\}}
+
+\NormalTok{vars }\OtherTok{\textless{}{-}} \FunctionTok{attr}\NormalTok{(}\FunctionTok{terms}\NormalTok{(modelo\_stepwise\_log), }\StringTok{"term.labels"}\NormalTok{) }\CommentTok{\#predictores relevantes}
+
+\CommentTok{\#barrio nuevo}
+\NormalTok{nuevo }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(}\FunctionTok{matrix}\NormalTok{(}\AttributeTok{nrow =} \DecValTok{1}\NormalTok{, }\AttributeTok{ncol =} \FunctionTok{length}\NormalTok{(vars)))}
+\FunctionTok{names}\NormalTok{(nuevo) }\OtherTok{\textless{}{-}}\NormalTok{ vars}
+
+\ControlFlowTok{for}\NormalTok{(v }\ControlFlowTok{in}\NormalTok{ vars)\{}
+\NormalTok{  x }\OtherTok{\textless{}{-}}\NormalTok{ boston[[v]]}
+  \ControlFlowTok{if}\NormalTok{(}\FunctionTok{is.numeric}\NormalTok{(x))\{}
+\NormalTok{    nuevo[[v]] }\OtherTok{\textless{}{-}} \FunctionTok{median}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  \} }\ControlFlowTok{else}\NormalTok{ \{}
+\NormalTok{    nuevo[[v]] }\OtherTok{\textless{}{-}} \FunctionTok{moda}\NormalTok{(x)   }
+\NormalTok{  \}}
+\NormalTok{\}}
+\NormalTok{nuevo}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   indus chas   nox    rm ptratio lstat medv
+## 1   6.2    0 0.493 6.398    17.4  9.28 23.9
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Predicción}
+\NormalTok{pred\_log }\OtherTok{\textless{}{-}} \FunctionTok{predict}\NormalTok{(modelo\_stepwise\_log, }\AttributeTok{newdata =}\NormalTok{ nuevo)}
+\NormalTok{pred\_crim }\OtherTok{\textless{}{-}} \FunctionTok{expm1}\NormalTok{(pred\_log)}
+\NormalTok{pred\_log}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##         1 
+## 0.3736961
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pred\_crim}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##         1 
+## 0.4530955
+\end{verbatim}
+
+Primero creamos un barrio nuevo, donde para cada predictor numérico
+usamos su mediana muestral y, para cada predictor categórico usamos su
+moda. A partir de esto, calculamos la predicción del modelo. Por último,
+dado que el modelo está transformado sobre log(1+crim), la predicción se
+pasa a la escala original mediante crim = exp(y')−1. De esta manera,
+obtenemos una predicción de la tasa de criminalidad de aproximadamente
+0.453.
+
+\end{document}
